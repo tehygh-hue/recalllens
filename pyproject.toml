@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recalllens"
+version = "0.1.0"
+description = "Photo-to-cited product recall verdicts on Nebius Token Factory (nvidia/Nemotron-3.5-Super-VL) + Tavily"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.27",
+  "python-multipart>=0.0.9",
+  "httpx>=0.27",
+  "pydantic>=2.6",
+  "jinja2>=3.1",
+  "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.setuptools.packages.find]
+include = ["recalllens*"]
+
+[tool.setuptools.package-data]
+recalllens = ["templates/*.html", "static/*"]

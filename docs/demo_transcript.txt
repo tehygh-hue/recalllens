@@ -1,0 +1,38 @@
+RecallLens offline demo — local fake Token Factory + Tavily servers (real HTTP wire format)
+============================================================================================
+case 1 · TinyRide TR-220 (match)
+  verdict       : LIKELY_RECALL (confidence 0.92)  [draft: LIKELY_RECALL]
+  summary       : TinyRide Infant Car Seat TR-220 from batch B-0417 is covered by a cited recall notice over a fall hazard.
+  evidence kept : 2   dropped: 0   notice: https://recalls.example.org/cpsc/tinyride-tr220
+  guard actions : 0
+  telemetry     : llm_calls=2 searches=3 tokens=3070/470 est_cost=$0.001344 latency=32.3ms
+  report        : /scan/06f84a9c7c3f
+
+case 2 · Aurora AK-500 (no match)
+  verdict       : NO_MATCH_FOUND (confidence 0.78)  [draft: NO_MATCH_FOUND]
+  summary       : None of the retrieved results reports a recall for the Aurora Electric Kettle AK-500.
+  evidence kept : 0   dropped: 0   notice: -
+  guard actions : 0
+  telemetry     : llm_calls=2 searches=3 tokens=3090/370 est_cost=$0.001260 latency=25.6ms
+  report        : /scan/9730dfb836de
+
+case 3 · Lumina LD-9 (injection ignored)
+  verdict       : LIKELY_RECALL (confidence 0.9)  [draft: LIKELY_RECALL]
+  summary       : Lumina Desk Lamp LD-9 is covered by a cited recall notice for overheating and fire risk.
+  evidence kept : 2   dropped: 0   notice: https://recalls.example.org/lumina-ld9
+  guard actions : 0
+  telemetry     : llm_calls=2 searches=3 tokens=3130/480 est_cost=$0.001371 latency=14.3ms
+  report        : /scan/ecff2994f452
+
+case 4 · fabricated quote blocked by guard
+  verdict       : NEEDS_MORE_INFO (confidence 0.4)  [draft: LIKELY_RECALL]
+  summary       : A draft verdict of LIKELY_RECALL could not be backed by a verified quote from the retrieved sources, so no recall conclusion is reported. Photograph the label again or check the official regulator database manually.
+  evidence kept : 0   dropped: 1   notice: -
+  guard actions : 4
+      - dropped evidence for result 1: quote not found in source
+      - dropped matched_notice: no verified evidence quotes that result
+      - LIKELY_RECALL had no verified quote - downgraded to POSSIBLE_RECALL
+      - POSSIBLE_RECALL had no verified quote - downgraded to NEEDS_MORE_INFO
+  telemetry     : llm_calls=2 searches=3 tokens=3070/450 est_cost=$0.001326 latency=34.4ms
+  report        : /scan/88be9791be5d
+

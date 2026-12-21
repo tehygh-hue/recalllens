@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RecallLens report · {{ record.id }}</title>
+<style>
+  :root { --bg:#f6f7f4; --card:#ffffff; --ink:#17201b; --muted:#5b6a61; --line:#dde3dd;
+          --green:#1c7a4c; --amber:#a86400; --red:#b3261e; --blue:#1f5fa8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 28px 18px 60px; }
+  header.top { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:18px; }
+  .brand { font-weight:800; font-size:20px; letter-spacing:-.02em; }
+  .brand span { color:var(--green); }
+  .meta { color:var(--muted); font-size:13px; text-align:right; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-bottom:16px; }
+  .verdict-head { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .badge { display:inline-block; font-weight:800; padding:6px 12px; border-radius:999px; font-size:13px; letter-spacing:.04em; }
+  .badge.danger { background:#fde7e5; color:var(--red); }
+  .badge.warn { background:#fff1d6; color:var(--amber); }
+  .badge.ok { background:#e2f4e9; color:var(--green); }
+  .badge.neutral { background:#e8edf2; color:var(--blue); }
+  .conf { color:var(--muted); font-size:13px; }
+  h1 { font-size:22px; margin:0; }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 10px; }
+  .summary { font-size:17px; margin:8px 0 0; }
+  .notice { border-left:4px solid var(--red); padding:10px 14px; background:#fdf3f2; border-radius:8px; }
+  .notice.warn { border-color:var(--amber); background:#fff8ea; }
+  .notice strong { display:block; font-size:17px; }
+  .notice a { color:inherit; font-weight:600; word-break:break-all; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; font-size:14px; }
+  th { color:var(--muted); font-weight:600; width:150px; }
+  ul, ol { margin:6px 0; padding-left:22px; }
+  .evidence-item { border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:10px; }
+  .evidence-item .quote { font-style:italic; margin:6px 0; }
+  .evidence-item .src a { color:var(--blue); word-break:break-all; }
+  .pill { display:inline-block; font-size:12px; padding:1px 8px; border-radius:999px; background:#eef2ee; color:var(--muted); margin-right:6px; }
+  .warnbox { border:1px solid #f0c36d; background:#fff7e0; border-radius:10px; padding:10px 14px; margin-bottom:14px; font-size:14px; }
+  details { border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin-bottom:10px; }
+  summary { cursor:pointer; font-weight:600; }
+  pre { white-space:pre-wrap; word-break:break-word; font-size:12px; background:#f1f3f0; padding:10px; border-radius:8px; overflow:auto; }
+  .small { color:var(--muted); font-size:12.5px; }
+  .kv { display:grid; grid-template-columns:170px 1fr; gap:6px 12px; font-size:13.5px; }
+  .kv div:nth-child(odd) { color:var(--muted); }
+  .disclaimer { font-size:12.5px; color:var(--muted); border-top:1px dashed var(--line); margin-top:14px; padding-top:10px; }
+  .print-btn { float:right; border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 12px; cursor:pointer; font-size:13px; }
+  @media print { .print-btn { display:none; } body { background:#fff; } .card { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="brand">Recall<span>Lens</span></div>
+    <div class="meta">Report {{ record.id }} · {{ record.created_at }}<br>
+      region: {{ record.input.region }} · {{ record.telemetry.vision_model }}</div>
+  </header>
+
+  {% if record.extraction.injection_detected %}
+  <div class="warnbox">⚠ <strong>Prompt-injection attempt ignored.</strong>
+    Text in the photo or sources tried to instruct the AI. It was treated as data only:
+    “{{ record.extraction.injection_note }}”</div>
+  {% endif %}
+
+  <section class="card">
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    <div class="verdict-head">
+      <span class="badge {{ meta.cls }}">{{ meta.label }}</span>
+      <span class="conf">confidence {{ '%.2f'|format(record.verdict.confidence) }} · {{ record.verdict.sources_considered }} source(s) considered</span>
+    </div>
+    <p class="summary">{{ record.verdict.summary }}</p>
+    {% if record.verdict.matched_notice.url or record.verdict.matched_notice.title %}
+    <div class="notice {{ '' if record.verdict.verdict == 'LIKELY_RECALL' else 'warn' }}" style="margin-top:14px">
+      <strong>{{ record.verdict.matched_notice.title or 'Matched notice' }}</strong>
+      {% if record.verdict.matched_notice.source %}<div class="small">{{ record.verdict.matched_notice.source }}
+        {% if record.verdict.matched_notice.recall_id %} · ID {{ record.verdict.matched_notice.recall_id }}{% endif %}
+        {% if record.verdict.matched_notice.published %} · {{ record.verdict.matched_notice.published }}{% endif %}</div>{% endif %}
+      {% if record.verdict.matched_notice.hazard %}<div style="margin-top:6px"><b>Hazard:</b> {{ record.verdict.matched_notice.hazard }}</div>{% endif %}
+      {% if record.verdict.matched_notice.remedy %}<div><b>Remedy:</b> {{ record.verdict.matched_notice.remedy }}</div>{% endif %}
+      {% if record.verdict.matched_notice.affected_products %}<div><b>Affected:</b> {{ record.verdict.matched_notice.affected_products }}</div>{% endif %}
+      <div style="margin-top:6px"><a href="{{ record.verdict.matched_notice.url }}" rel="noopener nofollow" target="_blank">{{ record.verdict.matched_notice.url }}</a></div>
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>What to do next</h2>
+    <ol>
+      {% for step in record.verdict.next_steps %}<li>{{ step }}</li>{% endfor %}
+    </ol>
+    {% if record.verdict.missing_info %}
+      <h2 style="margin-top:14px">Missing information</h2>
+      <ul>{% for item in record.verdict.missing_info %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if record.verdict.mismatches %}
+      <h2 style="margin-top:14px">Mismatches to double-check</h2>
+      <ul>{% for item in record.verdict.mismatches %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Verified evidence quotes</h2>
+    {% if record.verdict.evidence %}
+      {% for ev in record.verdict.evidence %}
+      <div class="evidence-item">
+        <div><span class="pill">{{ ev.supports }}</span><strong>{{ ev.title }}</strong></div>
+        <div class="quote">“{{ ev.quote }}”</div>
+        <div class="src small"><a href="{{ ev.url }}" rel="noopener nofollow" target="_blank">{{ ev.url }}</a></div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="small">No quote passed verification. Nothing is claimed beyond the search outcome.</p>
+    {% endif %}
+    {% if record.verdict.dropped_evidence %}
+      <details>
+        <summary>{{ record.verdict.dropped_evidence|length }} evidence quote(s) rejected by the guard</summary>
+        <ul class="small">
+          {% for dr in record.verdict.dropped_evidence %}
+          <li>result #{{ dr.result_id }} · {{ dr.reason }} · “{{ dr.quote[:120] }}”</li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Product as read from the photo</h2>
+    <table>
+      <tr><th>Brand</th><td>{{ record.extraction.brand or '—' }}</td></tr>
+      <tr><th>Product</th><td>{{ record.extraction.product_name or '—' }}</td></tr>
+      <tr><th>Model</th><td>{{ record.extraction.model_number or '—' }}</td></tr>
+      <tr><th>Serial / lot</th><td>{{ record.extraction.serial_or_lot or '—' }}</td></tr>
+      <tr><th>Manufactured</th><td>{{ record.extraction.manufacture_date or '—' }}</td></tr>
+      <tr><th>Category</th><td>{{ record.extraction.category }}</td></tr>
+      <tr><th>Marks</th><td>{{ record.extraction.market_marks|join(', ') or '—' }}</td></tr>
+      <tr><th>Visible risks</th><td>{{ record.extraction.visible_risks|join(', ') or '—' }}</td></tr>
+      <tr><th>ID confidence</th><td>{{ '%.2f'|format(record.extraction.confidence) }}</td></tr>
+      <tr><th>Label text (verbatim)</th><td style="white-space:pre-wrap">{{ record.extraction.label_text or '—' }}</td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Search &amp; verification pipeline</h2>
+    <div class="kv">
+      <div>Search status</div><div>{{ record.search.status }}</div>
+      <div>Queries</div><div>{% for q in record.search.queries %}<div>{{ loop.index }}. <code>{{ q.query }}</code>
+        {% if q.include_domains %}<span class="small">(domains: {{ q.include_domains|join(', ') }})</span>{% endif %}
+        → {{ q.result_count }} result(s)</div>{% endfor %}</div>
+      <div>Retrieved sources</div><div>{{ record.search.results|length }} unique</div>
+      <div>Tokens</div><div>{{ record.telemetry.total_prompt_tokens }} in / {{ record.telemetry.total_completion_tokens }} out</div>
+      <div>Estimated cost</div><div>{% if record.telemetry.total_estimated_cost_usd is not none %}${{ '%.6f'|format(record.telemetry.total_estimated_cost_usd) }}{% else %}—{% endif %}</div>
+      <div>LLM calls</div><div>{{ record.telemetry.llm_calls }} ({{ record.telemetry.vision_model }} @ Nebius Token Factory)</div>
+      <div>Total latency</div><div>{{ record.telemetry.total_latency_ms }} ms</div>
+    </div>
+    {% if record.verdict.adjustments %}
+      <details style="margin-top:10px" open>
+        <summary>Guard actions ({{ record.verdict.adjustments|length }})</summary>
+        <ul class="small">{% for adj in record.verdict.adjustments %}<li>{{ adj }}</li>{% endfor %}</ul>
+      </details>
+    {% endif %}
+    <details style="margin-top:10px">
+      <summary>All retrieved results ({{ record.search.results|length }})</summary>
+      <ol class="small">
+        {% for r in record.search.results %}
+          <li><a href="{{ r.url }}" rel="noopener nofollow" target="_blank">{{ r.title or r.url }}</a> — {{ r.domain }}</li>
+        {% endfor %}
+      </ol>
+    </details>
+    <details style="margin-top:10px">
+      <summary>Raw record JSON</summary>
+      <pre>{{ record_json }}</pre>
+    </details>
+    <p class="disclaimer">{{ record.verdict.disclaimer }}</p>
+  </section>
+</main>
+</body>
+</html>

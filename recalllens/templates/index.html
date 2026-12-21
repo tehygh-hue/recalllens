@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RecallLens — photo to cited recall verdict</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap header-row">
+    <div class="brand">Recall<span>Lens</span></div>
+    <div class="tagline">Photo → cited recall verdict · Nebius Token Factory · NVIDIA Nemotron 3.5 Super VL</div>
+  </div>
+</header>
+
+<main class="wrap">
+  {% if not nebius_ok %}
+  <div class="banner warn">
+    <strong>Live checks are not configured on this instance.</strong>
+    Set <code>NEBIUS_API_KEY</code> (Nebius Token Factory) and <code>TAVILY_API_KEY</code> in the environment.
+  </div>
+  {% elif not tavily_ok %}
+  <div class="banner warn">
+    <strong>Tavily search is not configured.</strong> Vision identification will run, but without live
+    search the verdict will stay <em>NEEDS_MORE_INFO</em>. Set <code>TAVILY_API_KEY</code>.
+  </div>
+  {% endif %}
+
+  <section class="panel">
+    <h1>Should you buy or sell this secondhand?</h1>
+    <p class="lede">Snap the product, its label or packaging. RecallLens reads the model number with
+      <b>NVIDIA Nemotron 3.5 Super VL</b> on Nebius Token Factory, searches live recall sources,
+      then verifies every quote before it shows you a verdict.</p>
+
+    <form id="scan-form" novalidate>
+      <label id="drop-zone" class="drop" for="image-input">
+        <input id="image-input" type="file" name="image" accept="image/jpeg,image/png,image/webp" required hidden>
+        <img id="preview" alt="Selected photo preview" hidden>
+        <div id="drop-copy">
+          <div class="drop-icon">📷</div>
+          <div><b>Drop a photo here</b> or tap to choose</div>
+          <div class="small">JPEG / PNG / WebP, up to {{ (settings.max_image_bytes // 1048576) }} MB. Look for the model/serial label.</div>
+        </div>
+      </label>
+
+      <div class="row">
+        <div class="field grow">
+          <label for="note">Note (optional)</label>
+          <input id="note" name="note" type="text" maxlength="400" placeholder="e.g. Bought used at a flea market, no box">
+        </div>
+        <div class="field">
+          <label for="region">Market</label>
+          <select id="region" name="region">
+            <option value="auto" selected>Auto</option>
+            <option value="US">United States</option>
+            <option value="KR">South Korea</option>
+            <option value="EU">European Union</option>
+            <option value="GLOBAL">Global</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="submit-btn" type="submit" class="primary">Check for recalls</button>
+      <div id="progress" class="progress" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="progress-text">Reading the label</span>
+      </div>
+      <div id="error" class="error" role="alert" hidden></div>
+    </form>
+  </section>
+
+  <section id="result" class="panel" hidden>
+    <div class="result-head">
+      <span id="verdict-badge" class="badge neutral">—</span>
+      <span id="verdict-conf" class="small"></span>
+      <a id="report-link" class="report-link" href="#" target="_blank" rel="noopener">Open full report →</a>
+    </div>
+    <p id="verdict-summary" class="summary"></p>
+    <div id="injection-banner" class="banner warn" hidden></div>
+    <div id="notice-card" class="notice" hidden></div>
+    <div class="grid2">
+      <div>
+        <h2>Next steps</h2>
+        <ol id="next-steps"></ol>
+        <div id="missing-wrap" hidden>
+          <h2>Missing information</h2>
+          <ul id="missing-info"></ul>
+        </div>
+      </div>
+      <div>
+        <h2>Product as read from photo</h2>
+        <table class="kv" id="extract-table"></table>
+      </div>
+    </div>
+    <h2>Verified evidence quotes <span class="small" id="evidence-count"></span></h2>
+    <div id="evidence"></div>
+    <div id="guard-box" class="guard" hidden></div>
+    <p class="small" id="telemetry-line"></p>
+    <p class="disclaimer" id="disclaimer"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Recent scans</h2>
+    <div id="history" class="history"><span class="small">Loading…</span></div>
+  </section>
+</main>
+
+<footer class="wrap small foot">
+  RecallLens is an informational assistant, not a safety certification. Always confirm details on the official recall notice.
+  Built with Nebius Token Factory (nvidia/Nemotron-3.5-Super-VL) and Tavily.
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

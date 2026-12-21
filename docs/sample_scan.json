@@ -1,0 +1,231 @@
+{
+  "id": "06f84a9c7c3f",
+  "created_at": "2026-12-21T03:06:19+00:00",
+  "input": {
+    "filename": "tinyride_tr220_label.png",
+    "note": "thrift store find, no box",
+    "region": "US",
+    "image": {
+      "mime_type": "image/png",
+      "width": 900,
+      "height": 640,
+      "sent_bytes": 18612,
+      "original_bytes": 13426,
+      "sha256": "2e474da09349563204de5fa50d694281d5ab6206d521380b3a10353ed4121576",
+      "downscaled": false,
+      "stored_path": "/workspace/monetization_2500/contests/submissions/nebius-ai-builder/data/uploads/06f84a9c7c3f.jpg"
+    }
+  },
+  "extraction": {
+    "label_text": "TinyRide Infant Car Seat Model: TR-220 Batch: B-0417 Manufactured: 2019-03 Rear-facing 4-35 lb SIDE IMPACT PROTECTION",
+    "brand": "TinyRide",
+    "product_name": "Infant Car Seat",
+    "model_number": "TR-220",
+    "serial_or_lot": "B-0417",
+    "manufacture_date": "2019-03",
+    "category": "baby_children",
+    "market_marks": [],
+    "visible_risks": [],
+    "search_identifiers": [
+      "TinyRide TR-220 infant car seat"
+    ],
+    "confidence": 0.93,
+    "missing_critical_info": [],
+    "injection_detected": false,
+    "injection_note": ""
+  },
+  "search": {
+    "status": "ok",
+    "queries": [
+      {
+        "query": "TinyRide TR-220 infant car seat recall",
+        "include_domains": [
+          "cpsc.gov",
+          "recalls.gov",
+          "fda.gov",
+          "nhtsa.gov",
+          "ftc.gov"
+        ],
+        "result_count": 1
+      },
+      {
+        "query": "TinyRide TR-220 recall",
+        "include_domains": [
+          "cpsc.gov",
+          "recalls.gov",
+          "fda.gov",
+          "nhtsa.gov",
+          "ftc.gov"
+        ],
+        "result_count": 0
+      },
+      {
+        "query": "\"TinyRide\" \"TR-220\" recall",
+        "include_domains": [],
+        "result_count": 0
+      }
+    ],
+    "results": [
+      {
+        "id": 1,
+        "title": "TinyRide Recalls Infant Car Seats (Model TR-220) Due to Fall Hazard | CPSC.gov",
+        "url": "https://recalls.example.org/cpsc/tinyride-tr220",
+        "domain": "recalls.example.org",
+        "content": "TinyRide has recalled its Infant Car Seat, model TR-220, manufactured March 2019 (batch B-0417). The seat can detach from its base, posing a fall hazard. Consumers should stop using the product and contact TinyRide for a free replacement base.",
+        "published_date": "2026-11-02",
+        "score": 0.95
+      }
+    ],
+    "errors": []
+  },
+  "verdict_draft": {
+    "verdict": "LIKELY_RECALL",
+    "confidence": 0.92,
+    "summary": "TinyRide Infant Car Seat TR-220 from batch B-0417 is covered by a cited recall notice over a fall hazard.",
+    "matched_result_ids": [
+      1
+    ],
+    "matched_notice": {
+      "title": "TinyRide Recalls Infant Car Seats (Model TR-220) Due to Fall Hazard",
+      "url": "https://recalls.example.org/cpsc/tinyride-tr220",
+      "source": "CPSC.gov (synthetic demo source)",
+      "recall_id": "26-0417",
+      "published": "2026-11-02",
+      "hazard": "Seat can detach from its base; fall hazard",
+      "remedy": "Free replacement base",
+      "affected_products": "TinyRide Infant Car Seat, model TR-220, batch B-0417"
+    },
+    "evidence": [
+      {
+        "result_id": 1,
+        "quote": "TinyRide has recalled its Infant Car Seat, model TR-220, manufactured March 2019 (batch B-0417).",
+        "supports": "model"
+      },
+      {
+        "result_id": 1,
+        "quote": "The seat can detach from its base, posing a fall hazard.",
+        "supports": "hazard"
+      }
+    ],
+    "mismatches": [],
+    "missing_info": [],
+    "next_steps": [
+      "Stop using the car seat now and keep it away from children until you confirm the notice.",
+      "Open the cited notice and contact TinyRide for the free replacement base."
+    ],
+    "safety_first": true
+  },
+  "verdict": {
+    "verdict": "LIKELY_RECALL",
+    "confidence": 0.92,
+    "summary": "TinyRide Infant Car Seat TR-220 from batch B-0417 is covered by a cited recall notice over a fall hazard.",
+    "matched_notice": {
+      "title": "TinyRide Recalls Infant Car Seats (Model TR-220) Due to Fall Hazard",
+      "url": "https://recalls.example.org/cpsc/tinyride-tr220",
+      "source": "CPSC.gov (synthetic demo source)",
+      "recall_id": "26-0417",
+      "published": "2026-11-02",
+      "hazard": "Seat can detach from its base; fall hazard",
+      "remedy": "Free replacement base",
+      "affected_products": "TinyRide Infant Car Seat, model TR-220, batch B-0417"
+    },
+    "evidence": [
+      {
+        "result_id": 1,
+        "quote": "TinyRide has recalled its Infant Car Seat, model TR-220, manufactured March 2019 (batch B-0417).",
+        "supports": "model",
+        "title": "TinyRide Recalls Infant Car Seats (Model TR-220) Due to Fall Hazard | CPSC.gov",
+        "url": "https://recalls.example.org/cpsc/tinyride-tr220",
+        "domain": "recalls.example.org"
+      },
+      {
+        "result_id": 1,
+        "quote": "The seat can detach from its base, posing a fall hazard.",
+        "supports": "hazard",
+        "title": "TinyRide Recalls Infant Car Seats (Model TR-220) Due to Fall Hazard | CPSC.gov",
+        "url": "https://recalls.example.org/cpsc/tinyride-tr220",
+        "domain": "recalls.example.org"
+      }
+    ],
+    "dropped_evidence": [],
+    "mismatches": [],
+    "missing_info": [],
+    "next_steps": [
+      "Stop using the car seat now and keep it away from children until you confirm the notice.",
+      "Open the cited notice and contact TinyRide for the free replacement base."
+    ],
+    "safety_first": true,
+    "adjustments": [],
+    "disclaimer": "RecallLens is an informational assistant, not a safety certification or legal advice. Always confirm details on the official recall notice before acting.",
+    "sources_considered": 1,
+    "queries": [
+      "TinyRide TR-220 infant car seat recall",
+      "TinyRide TR-220 recall",
+      "\"TinyRide\" \"TR-220\" recall"
+    ],
+    "search_status": "ok",
+    "draft_verdict": "LIKELY_RECALL"
+  },
+  "telemetry": {
+    "provider": "Nebius Token Factory",
+    "base_url": "http://127.0.0.1:43961/v1",
+    "vision_model": "nvidia/Nemotron-3.5-Super-VL",
+    "verify_model": "nvidia/Nemotron-3.5-Super-VL",
+    "calls": [
+      {
+        "stage": "extract",
+        "model": "nvidia/Nemotron-3.5-Super-VL",
+        "prompt_tokens": 1420,
+        "completion_tokens": 210,
+        "total_tokens": 1630,
+        "latency_ms": 4.6,
+        "attempts": 1,
+        "repair": false,
+        "finish_reason": "stop",
+        "estimated_cost_usd": 0.000615
+      },
+      {
+        "stage": "verify",
+        "model": "nvidia/Nemotron-3.5-Super-VL",
+        "prompt_tokens": 1650,
+        "completion_tokens": 260,
+        "total_tokens": 1910,
+        "latency_ms": 3.9,
+        "attempts": 1,
+        "repair": false,
+        "finish_reason": "stop",
+        "estimated_cost_usd": 0.000729
+      }
+    ],
+    "search_calls": [
+      {
+        "provider": "tavily",
+        "query": "TinyRide TR-220 infant car seat recall",
+        "ok": true,
+        "results": 1
+      },
+      {
+        "provider": "tavily",
+        "query": "TinyRide TR-220 recall",
+        "ok": true,
+        "results": 0
+      },
+      {
+        "provider": "tavily",
+        "query": "\"TinyRide\" \"TR-220\" recall",
+        "ok": true,
+        "results": 0
+      }
+    ],
+    "llm_calls": 2,
+    "tavily_searches": 3,
+    "total_prompt_tokens": 3070,
+    "total_completion_tokens": 470,
+    "total_estimated_cost_usd": 0.001344,
+    "total_latency_ms": 32.3,
+    "prompt_versions": {
+      "extract": "ex-2026-12-21.1",
+      "verify": "vf-2026-12-21.1"
+    }
+  }
+}

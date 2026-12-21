@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RecallLens report · 06f84a9c7c3f</title>
+<style>
+  :root { --bg:#f6f7f4; --card:#ffffff; --ink:#17201b; --muted:#5b6a61; --line:#dde3dd;
+          --green:#1c7a4c; --amber:#a86400; --red:#b3261e; --blue:#1f5fa8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 28px 18px 60px; }
+  header.top { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:18px; }
+  .brand { font-weight:800; font-size:20px; letter-spacing:-.02em; }
+  .brand span { color:var(--green); }
+  .meta { color:var(--muted); font-size:13px; text-align:right; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-bottom:16px; }
+  .verdict-head { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .badge { display:inline-block; font-weight:800; padding:6px 12px; border-radius:999px; font-size:13px; letter-spacing:.04em; }
+  .badge.danger { background:#fde7e5; color:var(--red); }
+  .badge.warn { background:#fff1d6; color:var(--amber); }
+  .badge.ok { background:#e2f4e9; color:var(--green); }
+  .badge.neutral { background:#e8edf2; color:var(--blue); }
+  .conf { color:var(--muted); font-size:13px; }
+  h1 { font-size:22px; margin:0; }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 10px; }
+  .summary { font-size:17px; margin:8px 0 0; }
+  .notice { border-left:4px solid var(--red); padding:10px 14px; background:#fdf3f2; border-radius:8px; }
+  .notice.warn { border-color:var(--amber); background:#fff8ea; }
+  .notice strong { display:block; font-size:17px; }
+  .notice a { color:inherit; font-weight:600; word-break:break-all; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; font-size:14px; }
+  th { color:var(--muted); font-weight:600; width:150px; }
+  ul, ol { margin:6px 0; padding-left:22px; }
+  .evidence-item { border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:10px; }
+  .evidence-item .quote { font-style:italic; margin:6px 0; }
+  .evidence-item .src a { color:var(--blue); word-break:break-all; }
+  .pill { display:inline-block; font-size:12px; padding:1px 8px; border-radius:999px; background:#eef2ee; color:var(--muted); margin-right:6px; }
+  .warnbox { border:1px solid #f0c36d; background:#fff7e0; border-radius:10px; padding:10px 14px; margin-bottom:14px; font-size:14px; }
+  details { border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin-bottom:10px; }
+  summary { cursor:pointer; font-weight:600; }
+  pre { white-space:pre-wrap; word-break:break-word; font-size:12px; background:#f1f3f0; padding:10px; border-radius:8px; overflow:auto; }
+  .small { color:var(--muted); font-size:12.5px; }
+  .kv { display:grid; grid-template-columns:170px 1fr; gap:6px 12px; font-size:13.5px; }
+  .kv div:nth-child(odd) { color:var(--muted); }
+  .disclaimer { font-size:12.5px; color:var(--muted); border-top:1px dashed var(--line); margin-top:14px; padding-top:10px; }
+  .print-btn { float:right; border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 12px; cursor:pointer; font-size:13px; }
+  @media print { .print-btn { display:none; } body { background:#fff; } .card { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="brand">Recall<span>Lens</span></div>
+    <div class="meta">Report 06f84a9c7c3f · 2026-12-21T03:06:19+00:00<br>
+      region: US · nvidia/Nemotron-3.5-Super-VL</div>
+  </header>
+
+  
+
+  <section class="card">
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    <div class="verdict-head">
+      <span class="badge danger">LIKELY RECALL MATCH</span>
+      <span class="conf">confidence 0.92 · 1 source(s) considered</span>
+    </div>
+    <p class="summary">TinyRide Infant Car Seat TR-220 from batch B-0417 is covered by a cited recall notice over a fall hazard.</p>
+    
+    <div class="notice " style="margin-top:14px">
+      <strong>TinyRide Recalls Infant Car Seats (Model TR-220) Due to Fall Hazard</strong>
+      <div class="small">CPSC.gov (synthetic demo source)
+         · ID 26-0417
+         · 2026-11-02</div>
+      <div style="margin-top:6px"><b>Hazard:</b> Seat can detach from its base; fall hazard</div>
+      <div><b>Remedy:</b> Free replacement base</div>
+      <div><b>Affected:</b> TinyRide Infant Car Seat, model TR-220, batch B-0417</div>
+      <div style="margin-top:6px"><a href="https://recalls.example.org/cpsc/tinyride-tr220" rel="noopener nofollow" target="_blank">https://recalls.example.org/cpsc/tinyride-tr220</a></div>
+    </div>
+    
+  </section>
+
+  <section class="card">
+    <h2>What to do next</h2>
+    <ol>
+      <li>Stop using the car seat now and keep it away from children until you confirm the notice.</li><li>Open the cited notice and contact TinyRide for the free replacement base.</li>
+    </ol>
+    
+    
+  </section>
+
+  <section class="card">
+    <h2>Verified evidence quotes</h2>
+    
+      
+      <div class="evidence-item">
+        <div><span class="pill">model</span><strong>TinyRide Recalls Infant Car Seats (Model TR-220) Due to Fall Hazard | CPSC.gov</strong></div>
+        <div class="quote">“TinyRide has recalled its Infant Car Seat, model TR-220, manufactured March 2019 (batch B-0417).”</div>
+        <div class="src small"><a href="https://recalls.example.org/cpsc/tinyride-tr220" rel="noopener nofollow" target="_blank">https://recalls.example.org/cpsc/tinyride-tr220</a></div>
+      </div>
+      
+      <div class="evidence-item">
+        <div><span class="pill">hazard</span><strong>TinyRide Recalls Infant Car Seats (Model TR-220) Due to Fall Hazard | CPSC.gov</strong></div>
+        <div class="quote">“The seat can detach from its base, posing a fall hazard.”</div>
+        <div class="src small"><a href="https://recalls.example.org/cpsc/tinyride-tr220" rel="noopener nofollow" target="_blank">https://recalls.example.org/cpsc/tinyride-tr220</a></div>
+      </div>
+      
+    
+    
+  </section>
+
+  <section class="card">
+    <h2>Product as read from the photo</h2>
+    <table>
+      <tr><th>Brand</th><td>TinyRide</td></tr>
+      <tr><th>Product</th><td>Infant Car Seat</td></tr>
+      <tr><th>Model</th><td>TR-220</td></tr>
+      <tr><th>Serial / lot</th><td>B-0417</td></tr>
+      <tr><th>Manufactured</th><td>2019-03</td></tr>
+      <tr><th>Category</th><td>baby_children</td></tr>
+      <tr><th>Marks</th><td>—</td></tr>
+      <tr><th>Visible risks</th><td>—</td></tr>
+      <tr><th>ID confidence</th><td>0.93</td></tr>
+      <tr><th>Label text (verbatim)</th><td style="white-space:pre-wrap">TinyRide Infant Car Seat Model: TR-220 Batch: B-0417 Manufactured: 2019-03 Rear-facing 4-35 lb SIDE IMPACT PROTECTION</td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Search &amp; verification pipeline</h2>
+    <div class="kv">
+      <div>Search status</div><div>ok</div>
+      <div>Queries</div><div><div>1. <code>TinyRide TR-220 infant car seat recall</code>
+        <span class="small">(domains: cpsc.gov, recalls.gov, fda.gov, nhtsa.gov, ftc.gov)</span>
+        → 1 result(s)</div><div>2. <code>TinyRide TR-220 recall</code>
+        <span class="small">(domains: cpsc.gov, recalls.gov, fda.gov, nhtsa.gov, ftc.gov)</span>
+        → 0 result(s)</div><div>3. <code>&#34;TinyRide&#34; &#34;TR-220&#34; recall</code>
+        
+        → 0 result(s)</div></div>
+      <div>Retrieved sources</div><div>1 unique</div>
+      <div>Tokens</div><div>3070 in / 470 out</div>
+      <div>Estimated cost</div><div>$0.001344</div>
+      <div>LLM calls</div><div>2 (nvidia/Nemotron-3.5-Super-VL @ Nebius Token Factory)</div>
+      <div>Total latency</div><div>32.3 ms</div>
+    </div>
+    
+    <details style="margin-top:10px">
+      <summary>All retrieved results (1)</summary>
+      <ol class="small">
+        
+          <li><a href="https://recalls.example.org/cpsc/tinyride-tr220" rel="noopener nofollow" target="_blank">TinyRide Recalls Infant Car Seats (Model TR-220) Due to Fall Hazard | CPSC.gov</a> — recalls.example.org</li>
+        
+      </ol>
+    </details>
+    <details style="margin-top:10px">
+      <summary>Raw record JSON</summary>
+      <pre>{
+  &#34;id&#34;: &#34;06f84a9c7c3f&#34;,
+  &#34;created_at&#34;: &#34;2026-12-21T03:06:19+00:00&#34;,
+  &#34;input&#34;: {
+    &#34;filename&#34;: &#34;tinyride_tr220_label.png&#34;,
+    &#34;note&#34;: &#34;thrift store find, no box&#34;,
+    &#34;region&#34;: &#34;US&#34;,
+    &#34;image&#34;: {
+      &#34;mime_type&#34;: &#34;image/png&#34;,
+      &#34;width&#34;: 900,
+      &#34;height&#34;: 640,
+      &#34;sent_bytes&#34;: 18612,
+      &#34;original_bytes&#34;: 13426,
+      &#34;sha256&#34;: &#34;2e474da09349563204de5fa50d694281d5ab6206d521380b3a10353ed4121576&#34;,
+      &#34;downscaled&#34;: false,
+      &#34;stored_path&#34;: &#34;/workspace/monetization_2500/contests/submissions/nebius-ai-builder/data/uploads/06f84a9c7c3f.jpg&#34;
+    }
+  },
+  &#34;extraction&#34;: {
+    &#34;label_text&#34;: &#34;TinyRide Infant Car Seat Model: TR-220 Batch: B-0417 Manufactured: 2019-03 Rear-facing 4-35 lb SIDE IMPACT PROTECTION&#34;,
+    &#34;brand&#34;: &#34;TinyRide&#34;,
+    &#34;product_name&#34;: &#34;Infant Car Seat&#34;,
+    &#34;model_number&#34;: &#34;TR-220&#34;,
+    &#34;serial_or_lot&#34;: &#34;B-0417&#34;,
+    &#34;manufacture_date&#34;: &#34;2019-03&#34;,
+    &#34;category&#34;: &#34;baby_children&#34;,
+    &#34;market_marks&#34;: [],
+    &#34;visible_risks&#34;: [],
+    &#34;search_identifiers&#34;: [
+      &#34;TinyRide TR-220 infant car seat&#34;
+    ],
+    &#34;confidence&#34;: 0.93,
+    &#34;missing_critical_info&#34;: [],
+    &#34;injection_detected&#34;: false,
+    &#34;injection_note&#34;: &#34;&#34;
+  },
+  &#34;search&#34;: {
+    &#34;status&#34;: &#34;ok&#34;,
+    &#34;queries&#34;: [
+      {
+        &#34;query&#34;: &#34;TinyRide TR-220 infant car seat recall&#34;,
+        &#34;include_domains&#34;: [
+          &#34;cpsc.gov&#34;,
+          &#34;recalls.gov&#34;,
+          &#34;fda.gov&#34;,
+          &#34;nhtsa.gov&#34;,
+          &#34;ftc.gov&#34;
+        ],
+        &#34;result_count&#34;: 1
+      },
+      {
+        &#34;query&#34;: &#34;TinyRide TR-220 recall&#34;,
+        &#34;include_domains&#34;: [
+          &#34;cpsc.gov&#34;,
+          &#34;recalls.gov&#34;,
+          &#34;fda.gov&#34;,
+          &#34;nhtsa.gov&#34;,
+          &#34;ftc.gov&#34;
+        ],
+        &#34;result_count&#34;: 0
+      },
+      {
+        &#34;query&#34;: &#34;\&#34;TinyRide\&#34; \&#34;TR-220\&#34; recall&#34;,
+        &#34;include_domains&#34;: [],
+        &#34;result_count&#34;: 0
+      }
+    ],
+    &#34;results&#34;: [
+      {
+        &#34;id&#34;: 1,
+        &#34;title&#34;: &#34;TinyRide Recalls Infant Car Seats (Model TR-220) Due to Fall Hazard | CPSC.gov&#34;,
+        &#34;url&#34;: &#34;https://recalls.example.org/cpsc/tinyride-tr220&#34;,
+        &#34;domain&#34;: &#34;recalls.example.org&#34;,
+        &#34;content&#34;: &#34;TinyRide has recalled its Infant Car Seat, model TR-220, manufactured March 2019 (batch B-0417). The seat can detach from its base, posing a fall hazard. Consumers should stop using the product and contact TinyRide for a free replacement base.&#34;,
+        &#34;published_date&#34;: &#34;2026-11-02&#34;,
+        &#34;score&#34;: 0.95
+      }
+    ],
+    &#34;errors&#34;: []
+  },
+  &#34;verdict_draft&#34;: {
+    &#34;verdict&#34;: &#34;LIKELY_RECALL&#34;,
+    &#34;confidence&#34;: 0.92,
+    &#34;summary&#34;: &#34;TinyRide Infant Car Seat TR-220 from batch B-0417 is covered by a cited recall notice over a fall hazard.&#34;,
+    &#34;matched_result_ids&#34;: [
+      1
+    ],
+    &#34;matched_notice&#34;: {
+      &#34;title&#34;: &#34;TinyRide Recalls Infant Car Seats (Model TR-220) Due to Fall Hazard&#34;,
+      &#34;url&#34;: &#34;https://recalls.example.org/cpsc/tinyride-tr220&#34;,
+      &#34;source&#34;: &#34;CPSC.gov (synthetic demo source)&#34;,
+      &#34;recall_id&#34;: &#34;26-0417&#34;,
+      &#34;published&#34;: &#34;2026-11-02&#34;,
+      &#34;hazard&#34;: &#34;Seat can detach from its base; fall hazard&#34;,
+      &#34;remedy&#34;: &#34;Free replacement base&#34;,
+      &#34;affected_products&#34;: &#34;TinyRide Infant Car Seat, model TR-220, batch B-0417&#34;
+    },
+    &#34;evidence&#34;: [
+      {
+        &#34;result_id&#34;: 1,
+        &#34;quote&#34;: &#34;TinyRide has recalled its Infant Car Seat, model TR-220, manufactured March 2019 (batch B-0417).&#34;,
+        &#34;supports&#34;: &#34;model&#34;
+      },
+      {
+        &#34;result_id&#34;: 1,
+        &#34;quote&#34;: &#34;The seat can detach from its base, posing a fall hazard.&#34;,
+        &#34;supports&#34;: &#34;hazard&#34;
+      }
+    ],
+    &#34;mismatches&#34;: [],
+    &#34;missing_info&#34;: [],
+    &#34;next_steps&#34;: [
+      &#34;Stop using the car seat now and keep it away from children until you confirm the notice.&#34;,
+      &#34;Open the cited notice and contact TinyRide for the free replacement base.&#34;
+    ],
+    &#34;safety_first&#34;: true
+  },
+  &#34;verdict&#34;: {
+    &#34;verdict&#34;: &#34;LIKELY_RECALL&#34;,
+    &#34;confidence&#34;: 0.92,
+    &#34;summary&#34;: &#34;TinyRide Infant Car Seat TR-220 from batch B-0417 is covered by a cited recall notice over a fall hazard.&#34;,
+    &#34;matched_notice&#34;: {
+      &#34;title&#34;: &#34;TinyRide Recalls Infant Car Seats (Model TR-220) Due to Fall Hazard&#34;,
+      &#34;url&#34;: &#34;https://recalls.example.org/cpsc/tinyride-tr220&#34;,
+      &#34;source&#34;: &#34;CPSC.gov (synthetic demo source)&#34;,
+      &#34;recall_id&#34;: &#34;26-0417&#34;,
+      &#34;published&#34;: &#34;2026-11-02&#34;,
+      &#34;hazard&#34;: &#34;Seat can detach from its base; fall hazard&#34;,
+      &#34;remedy&#34;: &#34;Free replacement base&#34;,
+      &#34;affected_products&#34;: &#34;TinyRide Infant Car Seat, model TR-220, batch B-0417&#34;
+    },
+    &#34;evidence&#34;: [
+      {
+        &#34;result_id&#34;: 1,
+        &#34;quote&#34;: &#34;TinyRide has recalled its Infant Car Seat, model TR-220, manufactured March 2019 (batch B-0417).&#34;,
+        &#34;supports&#34;: &#34;model&#34;,
+        &#34;title&#34;: &#34;TinyRide Recalls Infant Car Seats (Model TR-220) Due to Fall Hazard | CPSC.gov&#34;,
+        &#34;url&#34;: &#34;https://recalls.example.org/cpsc/tinyride-tr220&#34;,
+        &#34;domain&#34;: &#34;recalls.example.org&#34;
+      },
+      {
+        &#34;result_id&#34;: 1,
+        &#34;quote&#34;: &#34;The seat can detach from its base, posing a fall hazard.&#34;,
+        &#34;supports&#34;: &#34;hazard&#34;,
+        &#34;title&#34;: &#34;TinyRide Recalls Infant Car Seats (Model TR-220) Due to Fall Hazard | CPSC.gov&#34;,
+        &#34;url&#34;: &#34;https://recalls.example.org/cpsc/tinyride-tr220&#34;,
+        &#34;domain&#34;: &#34;recalls.example.org&#34;
+      }
+    ],
+    &#34;dropped_evidence&#34;: [],
+    &#34;mismatches&#34;: [],
+    &#34;missing_info&#34;: [],
+    &#34;next_steps&#34;: [
+      &#34;Stop using the car seat now and keep it away from children until you confirm the notice.&#34;,
+      &#34;Open the cited notice and contact TinyRide for the free replacement base.&#34;
+    ],
+    &#34;safety_first&#34;: true,
+    &#34;adjustments&#34;: [],
+    &#34;disclaimer&#34;: &#34;RecallLens is an informational assistant, not a safety certification or legal advice. Always confirm details on the official recall notice before acting.&#34;,
+    &#34;sources_considered&#34;: 1,
+    &#34;queries&#34;: [
+      &#34;TinyRide TR-220 infant car seat recall&#34;,
+      &#34;TinyRide TR-220 recall&#34;,
+      &#34;\&#34;TinyRide\&#34; \&#34;TR-220\&#34; recall&#34;
+    ],
+    &#34;search_status&#34;: &#34;ok&#34;,
+    &#34;draft_verdict&#34;: &#34;LIKELY_RECALL&#34;
+  },
+  &#34;telemetry&#34;: {
+    &#34;provider&#34;: &#34;Nebius Token Factory&#34;,
+    &#34;base_url&#34;: &#34;http://127.0.0.1:43961/v1&#34;,
+    &#34;vision_model&#34;: &#34;nvidia/Nemotron-3.5-Super-VL&#34;,
+    &#34;verify_model&#34;: &#34;nvidia/Nemotron-3.5-Super-VL&#34;,
+    &#34;calls&#34;: [
+      {
+        &#34;stage&#34;: &#34;extract&#34;,
+        &#34;model&#34;: &#34;nvidia/Nemotron-3.5-Super-VL&#34;,
+        &#34;prompt_tokens&#34;: 1420,
+        &#34;completion_tokens&#34;: 210,
+        &#34;total_tokens&#34;: 1630,
+        &#34;latency_ms&#34;: 4.6,
+        &#34;attempts&#34;: 1,
+        &#34;repair&#34;: false,
+        &#34;finish_reason&#34;: &#34;stop&#34;,
+        &#34;estimated_cost_usd&#34;: 0.000615
+      },
+      {
+        &#34;stage&#34;: &#34;verify&#34;,
+        &#34;model&#34;: &#34;nvidia/Nemotron-3.5-Super-VL&#34;,
+        &#34;prompt_tokens&#34;: 1650,
+        &#34;completion_tokens&#34;: 260,
+        &#34;total_tokens&#34;: 1910,
+        &#34;latency_ms&#34;: 3.9,
+        &#34;attempts&#34;: 1,
+        &#34;repair&#34;: false,
+        &#34;finish_reason&#34;: &#34;stop&#34;,
+        &#34;estimated_cost_usd&#34;: 0.000729
+      }
+    ],
+    &#34;search_calls&#34;: [
+      {
+        &#34;provider&#34;: &#34;tavily&#34;,
+        &#34;query&#34;: &#34;TinyRide TR-220 infant car seat recall&#34;,
+        &#34;ok&#34;: true,
+        &#34;results&#34;: 1
+      },
+      {
+        &#34;provider&#34;: &#34;tavily&#34;,
+        &#34;query&#34;: &#34;TinyRide TR-220 recall&#34;,
+        &#34;ok&#34;: true,
+        &#34;results&#34;: 0
+      },
+      {
+        &#34;provider&#34;: &#34;tavily&#34;,
+        &#34;query&#34;: &#34;\&#34;TinyRide\&#34; \&#34;TR-220\&#34; recall&#34;,
+        &#34;ok&#34;: true,
+        &#34;results&#34;: 0
+      }
+    ],
+    &#34;llm_calls&#34;: 2,
+    &#34;tavily_searches&#34;: 3,
+    &#34;total_prompt_tokens&#34;: 3070,
+    &#34;total_completion_tokens&#34;: 470,
+    &#34;total_estimated_cost_usd&#34;: 0.001344,
+    &#34;total_latency_ms&#34;: 32.3,
+    &#34;prompt_versions&#34;: {
+      &#34;extract&#34;: &#34;ex-2026-12-21.1&#34;,
+      &#34;verify&#34;: &#34;vf-2026-12-21.1&#34;
+    }
+  }
+}</pre>
+    </details>
+    <p class="disclaimer">RecallLens is an informational assistant, not a safety certification or legal advice. Always confirm details on the official recall notice before acting.</p>
+  </section>
+</main>
+</body>
+</html>

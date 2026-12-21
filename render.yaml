@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: recalllens
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: NEBIUS_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: RECALLLENS_DATA_DIR
+        value: /tmp/recalllens-data
