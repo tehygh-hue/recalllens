@@ -36,6 +36,9 @@ Every day people buy and sell used baby gear, appliances, electronics and toys t
 | `docs/sample_report.md` | Same report as Markdown |
 | `docs/sample_scan.json` | Complete JSON record: extraction, search results, draft verdict, final verdict, telemetry |
 | `docs/sample_scan_guard_blocked.json` | Case 4: draft says `LIKELY_RECALL`, quote is fabricated → guard drops it → final `NEEDS_MORE_INFO` |
+| `docs/live_scan_result.json` | **Live** scan (2026-12-23) on the TinyRide fixture: real Token Factory vision + Tavily + verification, 2 LLM calls, 5,690/3,513 tokens, est. $0.0049, 9.1 s |
+| `docs/live_scan_result_injection.json` | **Live** scan on the prompt-injection label: `injection_detected=true`, injection ignored, `NO_MATCH_FOUND` |
+| `docs/live_smoke_log.txt` | Console output of `scripts/live_smoke.py` against the live Token Factory + Tavily APIs |
 | `docs/demo_transcript.txt` | Four offline demo cases with verdicts, guard actions, tokens, cost, latency |
 | `tests/` | 47 pytest tests against local fake Token Factory / Tavily HTTP servers |
 
@@ -43,7 +46,7 @@ Every day people buy and sell used baby gear, appliances, electronics and toys t
 
 - **Nebius Token Factory, called directly** (`NEBIUS_BASE_URL=https://api.tokenfactory.nebius.com/v1`, Bearer key, no router or third-party gateway). See `recalllens/nebius.py`.
 - **Runtime calls, two per scan:** the vision identification call and the evidence-verification call. Both use `response_format: {"type":"json_schema","json_schema":{...,"strict":true}}` and carry the attached image as a base64 `image_url` data URL.
-- **Model: `nvidia/Nemotron-3.5-Super-VL`** (NVIDIA Nemotron 3.5 Super VL, 120B total / 12B active, hosted by **Nebius Token Factory** public endpoint, $0.30 / 1M input · $0.90 / 1M output · $0.06 / 1M cached input as of 2026-12-21). It handles text+image, structured output and tool use.
+- **Model: `nvidia/Nemotron-3.5-Super-VL`** (NVIDIA Nemotron 3.5 Super VL, 120B total / 12B active, hosted by **Nebius Token Factory** public endpoint, $0.30 / 1M input · $0.90 / 1M output · $0.06 / 1M cached input as of 2026-12-21). It handles text+image, structured output and tool use. It is a reasoning model (emits `reasoning_content` before the JSON answer), so the pipeline allows 4,000 / 5,000 completion tokens for the extract / verify stages; a live scan measured **≈ $0.005–0.006** including reasoning tokens.
 
 ## How it uses partner technologies
 
@@ -120,15 +123,16 @@ fixtures/labels/    synthetic label photos (no real brands)
 docs/               ARCHITECTURE · DEVPOST_SUBMISSION · VIDEO_SCRIPT · PRIVACY · SUBMISSION_CHECKLIST · LIVE_VERIFICATION · samples
 ```
 
-## Verification status (2026-12-21)
+## Verification status (2026-12-23)
 
 | What | Status |
 | --- | --- |
 | Devpost registration (Nebius AI Builder Hackathon) | Done (solo, South Korea) |
-| Nebius Builder Program application ($25 Token Factory + $25 AI Cloud + $25 Tavily) | Submitted, under review (up to 2 business days) |
-| Nebius Token Factory account (GitHub OAuth) + email verified | Done; **billing details gate pending** (address + card $0-auth or promo code) → API key not yet issued |
+| Nebius Builder Program approval + $50 promo credit | Done — Token Factory **$25.00** and Nebius AI Cloud **$25.00** applied 2026-12-23 on the billing-details form (saved billing address; **no card linked, no ID uploaded**) |
+| Nebius Token Factory account (GitHub OAuth) + email verified + API key | Done — billing Active, key named `recalllens` (key value kept out of the repo) |
+| Tavily account + API key | Done — GitHub sign-in, free Researcher plan (1,000 credits/month, no card); key named `recalllens` |
 | Code, tests, offline demo, report renderer | Done — `python -m pytest` green (47 passed) |
-| Live Token Factory + Tavily calls | **Not yet executed** — waiting on API key (see `docs/LIVE_VERIFICATION.md`) |
+| **Live Token Factory + Tavily calls** | **Executed 2026-12-23** — `/v1/models` HTTP 200 (17 models, `nvidia/Nemotron-3.5-Super-VL` listed), live chat `pong`, live Tavily search, two full live scans (`docs/live_scan_result*.json`, ~$0.005–0.006 and ~9–13 s per scan). Details: `docs/LIVE_VERIFICATION.md` |
 | Demo video / hosted URL / Devpost submission | Pending (see `docs/SUBMISSION_CHECKLIST.md`) |
 
 > RecallLens is an informational assistant, not a safety certification or legal advice. Always confirm details on the official recall notice. All brands, notices and URLs in the offline demo fixtures (`*.example.org`) are synthetic.

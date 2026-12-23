@@ -63,7 +63,7 @@ def main() -> int:
         res = client.chat(
             model=settings.vision_model,
             messages=[{"role": "user", "content": "Reply with the single word: pong"}],
-            max_tokens=16,
+            max_tokens=128,  # the model emits reasoning_content before the visible answer
             temperature=0.0,
         )
         print(f"[2] chat {res.model}: '{res.content.strip()[:80]}' "

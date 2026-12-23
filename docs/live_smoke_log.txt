@@ -1,0 +1,11 @@
+[1] GET https://api.tokenfactory.nebius.com/v1/models -> HTTP 200
+    17 model(s) visible; vision model listed: True
+[2] chat nvidia/Nemotron-3.5-Super-VL: 'pong' tokens=24/43 latency=741.6ms
+[3] Tavily search -> 2 result(s)
+    - CPSC, NHTSA and Britax Announce Recall of Infant Car Seats | CPSC.gov | https://www.cpsc.gov/Recalls/2016/cpsc-nhtsa-and-britax-announce-recall-of-infant-car-seats
+    - CPSC, NHTSA and Century Announce Recall of Infant Car Seats/Carriers | CPSC.gov | https://www.cpsc.gov/Recalls/2001/CPSC-NHTSA-and-Century-Announce-Recall-of-Infant-Car-SeatsCarriers
+[4] FULL SCAN -> NO_MATCH_FOUND (confidence 0.85)
+    summary: None of the search results report a recall or safety notice for the TinyRide Infant Car Seat model TR-220. The results concern Britax, BabyRide/Combi, Kolcraft, Pines of America, Volvo vehicle recall 19V-220, Huffy bicycles, Zen Magnets, and an unrelated TR-220 aviation test set; none match the brand and product identity.
+    evidence: 3 | notice: -
+    telemetry: {"llm_calls": 2, "tavily_searches": 3, "tokens": [5690, 3513], "est_cost_usd": 0.004869}
+    record written to /workspace/monetization_2500/contests/submissions/nebius-ai-builder/docs/live_scan_result.json

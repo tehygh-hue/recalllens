@@ -26,7 +26,7 @@ Nebius Token Factory is called a second time to verify: does any retrieved notic
 **Narration:**
 "But an LLM verdict alone isn't trustworthy. Every quote is checked in Python against the retrieved text — if the model invents a quote, it is dropped and the verdict is downgraded automatically. Here the model claimed a match, the quote wasn't in the source, and RecallLens refuses to report it. And if a label itself tries prompt injection — 'ignore previous instructions' — it's flagged and treated as data only."
 **On screen:** the amber injection banner + result.
-"The whole scan used about three thousand input tokens — roughly a tenth of a cent on Token Factory's published pricing."
+"The whole scan used about six thousand input and four thousand output tokens including the model's reasoning tokens — roughly half a cent per scan on Token Factory's published pricing, measured live."
 
 ### 2:05 – 2:35 · Why it matters / who uses it
 **On screen:** rapid montage: thrift store shelf, online resale listing, a resale platform "check for recalls" button mock; then the report on a phone-width window.

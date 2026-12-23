@@ -28,8 +28,12 @@ class Settings:
     results_per_query: int = 4
     max_queries: int = 3
 
-    max_extract_tokens: int = 1500
-    max_verify_tokens: int = 1500
+    # nvidia/Nemotron-3.5-Super-VL is a reasoning model: it emits reasoning_content
+    # before the JSON answer, so 1500 tokens was exhausted before the answer and
+    # forced a repair call (verified on live Token Factory, 2026-12-23). Two live
+    # scans needed up to ~3000 reasoning tokens on the verify stage.
+    max_extract_tokens: int = 4000
+    max_verify_tokens: int = 5000
 
     timeout_s: float = 60.0
     max_retries: int = 3

@@ -83,7 +83,7 @@ Strict `json_schema` `recall_verdict`; one repair retry as in Stage 1. When ther
 ### Telemetry (`record.telemetry`)
 
 Per LLM call: stage, model, prompt/completion/total tokens, latency, HTTP attempts, repair flag, estimated cost. Plus `search_calls[]` (provider, query, ok, result count), `tavily_searches`, totals, `total_latency_ms`, `prompt_versions`.
-Estimated cost uses `PRICES_PER_1M` for `nvidia/Nemotron-3.5-Super-VL` ($0.30 in / $0.90 out per 1M tokens). Typical offline run: ~3.1k in / ~0.5k out tokens → **≈ $0.0014 per scan**.
+Estimated cost uses `PRICES_PER_1M` for `nvidia/Nemotron-3.5-Super-VL` ($0.30 in / $0.90 out per 1M tokens). Typical offline run: ~3.1k in / ~0.5k out tokens → **≈ $0.0014 per scan**. Live run (2026-12-23): the reasoning model also emits `reasoning_content`, so a scan used ~4.7–5.7k input + ~3.5–5.4k output tokens → **$0.0049–0.0063 per scan**; `max_extract_tokens=4000` / `max_verify_tokens=5000` keep it to 2 LLM calls.
 
 ## 4. Prompt-injection and abuse handling
 

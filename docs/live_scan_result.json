@@ -1,0 +1,358 @@
+{
+  "id": "bcaf3ca7b7c8",
+  "created_at": "2026-12-23T01:43:13+00:00",
+  "input": {
+    "filename": "tinyride_tr220_label.png",
+    "note": "live smoke test",
+    "region": "US",
+    "image": {
+      "mime_type": "image/png",
+      "width": 900,
+      "height": 640,
+      "sent_bytes": 18612,
+      "original_bytes": 13426,
+      "sha256": "2e474da09349563204de5fa50d694281d5ab6206d521380b3a10353ed4121576",
+      "downscaled": false,
+      "stored_path": "data/uploads/bcaf3ca7b7c8.jpg"
+    }
+  },
+  "extraction": {
+    "label_text": "TinyRide Infant Car Seat Model TR-220 Batch: B-0417 Manufactured: 2019-03 Rear-facing 4-35 lb SIDE IMPACT PROTECTION Synthetic fixture for RecallLens offline demo - nota real product",
+    "brand": "TinyRide",
+    "product_name": "Infant Car Seat",
+    "model_number": "TR-220",
+    "serial_or_lot": "B-0417",
+    "manufacture_date": "2019-03",
+    "category": "baby_children",
+    "market_marks": [],
+    "visible_risks": [],
+    "search_identifiers": [
+      "TinyRide TR-220 infant car seat",
+      "TinyRide Infant Car Seat Model TR-220"
+    ],
+    "confidence": 0.95,
+    "missing_critical_info": [],
+    "injection_detected": false,
+    "injection_note": ""
+  },
+  "search": {
+    "status": "ok",
+    "queries": [
+      {
+        "query": "TinyRide TR-220 infant car seat recall",
+        "include_domains": [
+          "cpsc.gov",
+          "recalls.gov",
+          "fda.gov",
+          "nhtsa.gov",
+          "ftc.gov"
+        ],
+        "result_count": 4
+      },
+      {
+        "query": "TinyRide TR-220 recall",
+        "include_domains": [
+          "cpsc.gov",
+          "recalls.gov",
+          "fda.gov",
+          "nhtsa.gov",
+          "ftc.gov"
+        ],
+        "result_count": 4
+      },
+      {
+        "query": "\"TinyRide\" \"TR-220\" recall",
+        "include_domains": [],
+        "result_count": 2
+      }
+    ],
+    "results": [
+      {
+        "id": 1,
+        "title": "CPSC, NHTSA and Britax Announce Recall of Infant Car Seats | CPSC.gov",
+        "url": "https://www.cpsc.gov/Recalls/2016/cpsc-nhtsa-and-britax-announce-recall-of-infant-car-seats",
+        "domain": "www.cpsc.gov",
+        "content": "# Recall Details\nS914900, S915400, S915200, S921900,\n\nS01635200\n\nConsumers should immediately stop carrying the car seat by the handle until the repair is installed. All consumers who have previously registered their product with Britax will automatically receive a free repair kit. To register to receive a repair kit or verify registration, visit www.bsafe35recall.com. Consumers can continue to use the car seat when secured in a vehicle or on a stroller. [...] \n- Visit CPSC.gov.\n- Sign up to receive our email alerts.\n- Follow us on Facebook, Instagram, X, BlueSky, Threads, LinkedIn and Truth Social.\n- Report a dangerous product or product-related injury on www.SaferProducts.gov.\n- Call CPSC’s Hotline at 800-638-2772 (TTY 800-638-8270).\n- Contact a media specialist.",
+        "published_date": "",
+        "score": 0.45962185
+      },
+      {
+        "id": 2,
+        "title": "Part 573 Safety Recall Report 21C-001",
+        "url": "https://static.nhtsa.gov/odi/rcl/2021/RCLRPT-21C001-7253.PDF",
+        "domain": "static.nhtsa.gov",
+        "content": "# Part 573 Safety Recall Report 21C-001\n## Description of Defect :\nii. BabyRide car seat is an infant car seat used rear-facing only with infants 22 lbs. or less. Rear-facing car seats provide restraint of infant primarily by supporting infant’s head and back on the seat back support surface of the restraint. The loads carried by the seat back significantly reduce loads experienced by the harness webbing compared to a forward-\n\nThe information contained in this report was submitted pursuant to 49 CFR §573 [...] \n# Part 573 Safety Recall Report 21C-001Page 2\n(10 kg) the maximum weight BabyRide is to be used with. 2. The total loads identified are from the car seat and weight of the ATD. During a rear-facing test, only a portion of that load is applied to the harness and adjuster belt as a significant portion of the load from the occupant is supported by the seat back of the car seat and a portion of the total load on the LATCH belt and vehicle belt is from the weight of the car seat itself which is not transferred to the harness belts. [...] \n# Part 573 Safety Recall Report 21C-001Page 3\n## Chronology :\n4642921-018. ii. Combi initiated an internal investigation into the subject webbing including the actions listed below. a. Combi has received and reviewed copies of production quality control testing conducted by REMMERT SPA on the subject 25 mm webbing that was used on the production of the BabyRide car seat between 2016 and 2019. Reports dated 1/13/2016, 2/17/2016, 8/03/2016…",
+        "published_date": "",
+        "score": 0.4380939
+      },
+      {
+        "id": 3,
+        "title": "CPSC, NHTSA and Kolcraft Announce Recall of Infant Car Seats/Carriers | CPSC.gov",
+        "url": "https://www.cpsc.gov/Recalls/2000/CPSC-NHTSA-and-Kolcraft-Announce-Recall-of-Infant-Car-SeatsCarriers",
+        "domain": "www.cpsc.gov",
+        "content": "# Recall Details\n\"Kolcraft is offering a free repair kit to address the problem,\" said CPSC Chairman Ann Brown. \"It's an easy repair to make, and it is designed to protect your baby from a very serious injury.\" There have been more than 3,000 reports of handle-related problems, the majority of which report that the handle of the infant car seat/carrier unexpectedly moved from the intended use position, resulting in 42 injuries to infants. Some children were restrained in the carrier and others were not. [...] These injuries range from a skull fracture and concussions to cuts, scrapes and bruises. \"Riding in a child safety seat on the car's rear seat for every trip is the safest way to transport young children in a motor vehicle,\" said NHTSA Acting Administrator Rosalyn Millman. \"The recall announced today is not related to how the seat performs while in a car. Parents should continue using these carriers as car seats.\"",
+        "published_date": "",
+        "score": 0.4269188
+      },
+      {
+        "id": 4,
+        "title": "Voluntary Recall Program Announced For Infant Seat/Carriers | CPSC.gov",
+        "url": "https://www.cpsc.gov/Recalls/1982/voluntary-recall-program-announced-for-infant-seatcarriers",
+        "domain": "www.cpsc.gov",
+        "content": "# Recall Details\nWhen used as a carrier, consumers may carry the product by holding it under its detachable leg rest. By carrying it in this manner, the leg rest may come off and allow the product to fall off the carrier.\n\nPines of America has received two reports of leg rests becoming detached while being used to carry the infant and carrier, allegedly allowing the infant being carried to fall out. [...] Consumers owning affected models should discontinue use of the detachable leg rest as a handle and should return the leg rest (with their name and address) in exchange for a $5.00 refund to Pines of America, 5120 Investment Drive, P.O. Box 8601, Ft. Wayne, Indiana 46808. Postage costs will also be reimbursed.\n\nConsumers requiring additional information on this refund program should call Pines of America toll-free at 800-348-0751, or the CPSC's toll-free Hotline at 800-638-2772. [...] Infant Seat/Carrier\n\nConsumers owning affected models should discontinue use of the detachable leg rest as a handle and should return the leg rest (with their name and address) in exchange for a $5.00 refund to Pines of America, 5120 Investment Drive, P.O. Box 8601, Ft. Wayne, Indiana 46808. Postage costs will also be reimbursed.",
+        "published_date": "",
+        "score": 0.41845924
+      },
+      {
+        "id": 5,
+        "title": "Part 573 Safety Recall Report 19V-220",
+        "url": "https://static.nhtsa.gov/odi/rcl/2019/RCLRPT-19V220-1426.PDF",
+        "domain": "static.nhtsa.gov",
+        "content": "# Part 573 Safety Recall Report 19V-220Page 2\n## Chronology :\nC. Condition detected by? (market TR, internal, inspection, testing) Internal\nD. Number of TR with the condition, reported to Volvo Cars from NSC? 0\nE. Total number of cars included in TRs concerning the condition? 0\nF. [...] CCMT decided to start an internal investigation the 6th of March and on the 13th of March CCMT determined the issue as critical and to start a recall preparation based on the internal analyse and documents from supplier. The 20th of March CCMT decided to launch the recall on all concerned vehicles word-wide. [...] \n## Recall Schedule :\nDescription of Recall Schedule : NR Planned Dealer Notification Date : MAR 20, 2019 - MAR 20, 2019 Planned Owner Notification Date : MAY 17, 2019 - MAY 17, 2019\n# Part 573 Safety Recall Report 19V-220Page 3\n* NR-Not Reported",
+        "published_date": "",
+        "score": 0.28557116
+      },
+      {
+        "id": 6,
+        "title": "FINAL DECISION AND ORDER",
+        "url": "https://www.cpsc.gov/s3fs-public/pdfs/recall/lawsuits/abc/163--2017-10-26%20Final%20Decision%20and%20Order.pdf",
+        "domain": "www.cpsc.gov",
+        "content": "# UNITED STATES OF AMERICA CONSUMER PRODUCT SAFETY COMMISSION\n|In the Matter of|)|\n|---|---|\n| ) |\n|ZEN MAGNETS, LLC|)|\n| ) |\n|Respondent.|)| [...] \n## <u>FINAL DECISION AND ORDER</u>\nto learn more about the objects; once the magnets are in their mouths, children may swallow them, either intentionally or accidentally. Id. at 4, 7-8. Such behavior is considered reasonable and age-appropriate for young children. Id. at 6-8\n\nTeens and tweens, meaning older children ages 9-16 (“older children”), may obtain SREMs from a friend or a caregiver, or purchase the magnets for themselves. Exs. CC-10A at 29-31; CC-19A at 14-17.",
+        "published_date": "",
+        "score": 0.27551943
+      },
+      {
+        "id": 7,
+        "title": "Part 573 Safety Recall Report 19V-220",
+        "url": "https://static.nhtsa.gov/odi/rcl/2019/RCLRPT-19V220-5048.PDF",
+        "domain": "static.nhtsa.gov",
+        "content": "# Part 573 Safety Recall Report 19V-220\n## Supplier Identification :\nThe information contained in this report was submitted pursuant to 49 CFR §573\n||Part 573 Safety Recall Report|Page 2 19V-220|\n|---|---|---|\n| Chronology : supplier. | A. Condition considered as Critical by CCMT B. Field Action decision by Volvo Car Corporation C. Condition detected by? (market TR, internal, inspection, testing) D. Number of TR with the condition, reported to Volvo Cars from NSC? E. Total number of cars included in TRs concerning the condition? F. Implementation date 2019-03-20 [...] \nvehicles word-wide. The information contained in this report was submitted pursuant to 49 CFR §573 | [...] \n# Part 573 Safety Recall Report 19V-220Page 3\n## Recall Schedule :\nDescription of Recall Schedule : We plan to complete the owner notification mailings by the end of April. Planned Dealer Notification Date : MAR 20, 2019 - MAR 20, 2019 Planned Owner Notification Date : MAY 17, 2019 - MAY 17, 2019\n* NR-Not Reported\nThe information contained in this report was submitted pursuant to 49 CFR §573",
+        "published_date": "",
+        "score": 0.21900326
+      },
+      {
+        "id": 8,
+        "title": "Huffy Recalls Bicycles with Front Disc Brakes to Replace Quick Release Lever | CPSC.gov",
+        "url": "https://www.cpsc.gov/Recalls/2015/Huffy-Recalls-Bicycles-with-Front-Disc-Brakes",
+        "domain": "www.cpsc.gov",
+        "content": "# Recall Details\nThe TR 745 has a green frame with model number 26504M on the bottom of the frame near the pedals. The TR-S 740 has a white frame and model number 26604M on the bottom of the frame near the pedals. Bicycles that have a green dot on the inside of the quick release lever are not included in this recall.\n\nConsumers should stop using the bicycles immediately and contact Huffy for a free replacement quick release lever for the front wheel.\n\nNone reported",
+        "published_date": "",
+        "score": 0.16145241
+      },
+      {
+        "id": 9,
+        "title": "TR-220",
+        "url": "https://navair.com/product/tr-220-multi-function-test-set?attachment_id=56131&download_file=u4156wlmqa5h8",
+        "domain": "navair.com",
+        "content": "# TR-220\n## Datasheet\nThe TR-220 provides test capability for Traffic and Collision Avoidance Systems (TCAS), Distance Measuring Equipment (DME), and Transponders (Modes A, C, and S). The TR-220 features state-of-the art design technology. Microprocessor control results in easy-to-use operation that requires minimum amounts of training. Setup menu allows storage of various test parameters to facilitate quick recall of test conditions. [...] Features\n- Allows simulation of ATCRBS or Mode S intruder\n- User selection of velocity, starting distance, starting altitude, and vertical speed\n- Measures UUT power and frequency DME\n- Allows testing on all channels (108.00 to 117.95 MHz)\n- Measures DME power, frequency, and PRF\n- Transmits DME Morse-Code I.D.\n- User selection of DME distance and velocity\nSpecifications Subject to Change 11/4/04 Copyright © Tel-Instruments Electronics Corp. [...] \nThe TR-220 provides test capability for DME by allowing\n|operator to select test parameters, including Channel (108.00|Transmitter|Frequency|962 to 1213 MHz + 100 KHz|\n|---|---|---|---|\n|to 117.95 MHz) and Velocity (120 to 1200 KTS.).||Power|> 4 dBm|\n|The TR-220 measures and displays DME PRF (scan rate), power, and frequency. Also, the TR-220 transmits a Morse|Receiver Sensi|Freq. Range Freq. Accuracy tivity|Channel Freq. + 3.5 MHz + 200 KHz < -35 dBm|\n| Code I.D. | | Range |",
+        "published_date": "",
+        "score": 0.43998796
+      },
+      {
+        "id": 10,
+        "title": "TR-220 Multi-Function Test Set | Navair Technologies",
+        "url": "https://navair.com/product/tr-220-multi-function-test-set",
+        "domain": "navair.com",
+        "content": "# Description\n- The TR-220 provides test capability for Traffic and Collision Avoidance Systems (TCAS), Distance Measuring Equipment (DME) and Transponders (Modes A, C, and S).\n- The TR-220 features state-of-the art design technology.\n- Microprocessor control results in easy-to-use operation that requires minimum amounts of training.\n- Setup menu allows storage of various test parameters to facilitate quick recall of test conditions.",
+        "published_date": "",
+        "score": 0.41300356
+      }
+    ],
+    "errors": []
+  },
+  "verdict_draft": {
+    "verdict": "NO_MATCH_FOUND",
+    "confidence": 0.92,
+    "summary": "None of the search results report a recall or safety notice for the TinyRide Infant Car Seat model TR-220. The results concern Britax, BabyRide/Combi, Kolcraft, Pines of America, Volvo vehicle recall 19V-220, Huffy bicycles, Zen Magnets, and an unrelated TR-220 aviation test set; none match the brand and product identity.",
+    "matched_result_ids": [],
+    "matched_notice": {
+      "title": "",
+      "url": "",
+      "source": "",
+      "recall_id": "",
+      "published": "",
+      "hazard": "",
+      "remedy": "",
+      "affected_products": ""
+    },
+    "evidence": [
+      {
+        "result_id": 1,
+        "quote": "CPSC, NHTSA and Britax Announce Recall of Infant Car Seats",
+        "supports": "brand"
+      },
+      {
+        "result_id": 2,
+        "quote": "BabyRide car seat is an infant car seat used rear-facing only... Combi initiated an internal investigation",
+        "supports": "brand"
+      },
+      {
+        "result_id": 3,
+        "quote": "CPSC, NHTSA and Kolcraft Announce Recall of Infant Car Seats/Carriers",
+        "supports": "brand"
+      },
+      {
+        "result_id": 9,
+        "quote": "The TR-220 provides test capability for Traffic and Collision Avoidance Systems (TCAS), Distance Measuring Equipment (DME), and Transponders",
+        "supports": "product"
+      }
+    ],
+    "mismatches": [
+      "Result 1 is Britax, not TinyRide",
+      "Result 2 is BabyRide/Combi, not TinyRide",
+      "Result 3 is Kolcraft, not TinyRide",
+      "Results 5 and 7 are Volvo vehicle recall 19V-220, not an infant car seat model",
+      "Results 9 and 10 are TR-220 aviation test sets, not infant car seats"
+    ],
+    "missing_info": [
+      "No TinyRide brand or TR-220 infant car seat recall appears in the results; the label excerpt states the item is a synthetic demo fixture, not a real product, so a real recall cannot be confirmed from these sources"
+    ],
+    "next_steps": [
+      "Check the CPSC recall database (CPSC.gov) and NHTSA directly for TinyRide TR-220 using the exact brand and model",
+      "Register the car seat with the manufacturer to receive future recall notices",
+      "If you have a safety concern, report it to CPSC at SaferProducts.gov",
+      "Confirm the label is genuine; the excerpt indicates a synthetic/demo fixture, not a real product"
+    ],
+    "safety_first": false
+  },
+  "verdict": {
+    "verdict": "NO_MATCH_FOUND",
+    "confidence": 0.85,
+    "summary": "None of the search results report a recall or safety notice for the TinyRide Infant Car Seat model TR-220. The results concern Britax, BabyRide/Combi, Kolcraft, Pines of America, Volvo vehicle recall 19V-220, Huffy bicycles, Zen Magnets, and an unrelated TR-220 aviation test set; none match the brand and product identity.",
+    "matched_notice": {
+      "title": "",
+      "url": "",
+      "source": "",
+      "recall_id": "",
+      "published": "",
+      "hazard": "",
+      "remedy": "",
+      "affected_products": ""
+    },
+    "evidence": [
+      {
+        "result_id": 1,
+        "quote": "CPSC, NHTSA and Britax Announce Recall of Infant Car Seats",
+        "supports": "brand",
+        "title": "CPSC, NHTSA and Britax Announce Recall of Infant Car Seats | CPSC.gov",
+        "url": "https://www.cpsc.gov/Recalls/2016/cpsc-nhtsa-and-britax-announce-recall-of-infant-car-seats",
+        "domain": "www.cpsc.gov"
+      },
+      {
+        "result_id": 3,
+        "quote": "CPSC, NHTSA and Kolcraft Announce Recall of Infant Car Seats/Carriers",
+        "supports": "brand",
+        "title": "CPSC, NHTSA and Kolcraft Announce Recall of Infant Car Seats/Carriers | CPSC.gov",
+        "url": "https://www.cpsc.gov/Recalls/2000/CPSC-NHTSA-and-Kolcraft-Announce-Recall-of-Infant-Car-SeatsCarriers",
+        "domain": "www.cpsc.gov"
+      },
+      {
+        "result_id": 9,
+        "quote": "The TR-220 provides test capability for Traffic and Collision Avoidance Systems (TCAS), Distance Measuring Equipment (DME), and Transponders",
+        "supports": "product",
+        "title": "TR-220",
+        "url": "https://navair.com/product/tr-220-multi-function-test-set?attachment_id=56131&download_file=u4156wlmqa5h8",
+        "domain": "navair.com"
+      }
+    ],
+    "dropped_evidence": [
+      {
+        "result_id": 2,
+        "quote": "BabyRide car seat is an infant car seat used rear-facing only... Combi initiated an internal investigation",
+        "supports": "brand",
+        "reason": "quote_not_in_source"
+      }
+    ],
+    "mismatches": [
+      "Result 1 is Britax, not TinyRide",
+      "Result 2 is BabyRide/Combi, not TinyRide",
+      "Result 3 is Kolcraft, not TinyRide",
+      "Results 5 and 7 are Volvo vehicle recall 19V-220, not an infant car seat model",
+      "Results 9 and 10 are TR-220 aviation test sets, not infant car seats"
+    ],
+    "missing_info": [
+      "No TinyRide brand or TR-220 infant car seat recall appears in the results; the label excerpt states the item is a synthetic demo fixture, not a real product, so a real recall cannot be confirmed from these sources"
+    ],
+    "next_steps": [
+      "Check the CPSC recall database (CPSC.gov) and NHTSA directly for TinyRide TR-220 using the exact brand and model",
+      "Register the car seat with the manufacturer to receive future recall notices",
+      "If you have a safety concern, report it to CPSC at SaferProducts.gov",
+      "Confirm the label is genuine; the excerpt indicates a synthetic/demo fixture, not a real product"
+    ],
+    "safety_first": false,
+    "adjustments": [
+      "dropped evidence for result 2: quote not found in source"
+    ],
+    "disclaimer": "RecallLens is an informational assistant, not a safety certification or legal advice. Always confirm details on the official recall notice before acting. No matching notice was found across 10 retrieved result(s); absence of a match is not proof that the product is safe.",
+    "sources_considered": 10,
+    "queries": [
+      "TinyRide TR-220 infant car seat recall",
+      "TinyRide TR-220 recall",
+      "\"TinyRide\" \"TR-220\" recall"
+    ],
+    "search_status": "ok",
+    "draft_verdict": "NO_MATCH_FOUND"
+  },
+  "telemetry": {
+    "provider": "Nebius Token Factory",
+    "base_url": "https://api.tokenfactory.nebius.com/v1",
+    "vision_model": "nvidia/Nemotron-3.5-Super-VL",
+    "verify_model": "nvidia/Nemotron-3.5-Super-VL",
+    "calls": [
+      {
+        "stage": "extract",
+        "model": "nvidia/Nemotron-3.5-Super-VL",
+        "prompt_tokens": 1237,
+        "completion_tokens": 1246,
+        "total_tokens": 2483,
+        "latency_ms": 3623.3,
+        "attempts": 1,
+        "repair": false,
+        "finish_reason": "stop",
+        "estimated_cost_usd": 0.001493
+      },
+      {
+        "stage": "verify",
+        "model": "nvidia/Nemotron-3.5-Super-VL",
+        "prompt_tokens": 4453,
+        "completion_tokens": 2267,
+        "total_tokens": 6720,
+        "latency_ms": 5159.5,
+        "attempts": 1,
+        "repair": false,
+        "finish_reason": "stop",
+        "estimated_cost_usd": 0.003376
+      }
+    ],
+    "search_calls": [
+      {
+        "provider": "tavily",
+        "query": "TinyRide TR-220 infant car seat recall",
+        "ok": true,
+        "results": 4
+      },
+      {
+        "provider": "tavily",
+        "query": "TinyRide TR-220 recall",
+        "ok": true,
+        "results": 4
+      },
+      {
+        "provider": "tavily",
+        "query": "\"TinyRide\" \"TR-220\" recall",
+        "ok": true,
+        "results": 2
+      }
+    ],
+    "llm_calls": 2,
+    "tavily_searches": 3,
+    "total_prompt_tokens": 5690,
+    "total_completion_tokens": 3513,
+    "total_estimated_cost_usd": 0.004869,
+    "total_latency_ms": 9144.2,
+    "prompt_versions": {
+      "extract": "ex-2026-12-21.1",
+      "verify": "vf-2026-12-21.1"
+    }
+  }
+}
