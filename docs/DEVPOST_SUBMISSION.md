@@ -1,7 +1,7 @@
-# Devpost submission — draft fields (Nebius AI Builder Hackathon)
+# Devpost submission — form fields (Nebius AI Builder Hackathon)
 
 > Copy-paste source for https://devpost.com/submit-to/32197-nebius-ai-builder-hackathon/manage/submissions
-> Deadline: **Mar 11, 2027 12:00 pm PT = 2027-03-12 05:00 KST**. Status: draft — fill in the hosted URL and YouTube link after live verification.
+> Deadline: **Mar 11, 2027 12:00 pm PT = 2027-03-12 05:00 KST**. Status (2026-12-25): text fields complete and backed by the live verification run of 2026-12-23 (`docs/LIVE_VERIFICATION.md`). Still pending before submit: upload the 1:50 demo video (`deliverables/recalllens_demo_1080p.mp4`) to public YouTube and paste the link; paste the repo URL; final submit click in the user's name.
 
 ## Project name
 
@@ -18,9 +18,10 @@ Nebius Token Factory · NVIDIA Nemotron 3.5 Super VL · Tavily · FastAPI · Pyt
 
 ## Links
 
-- Public repository (MIT): `https://github.com/tehygh-hue/recalllens`
-- Demo video (YouTube, < 3 min): _TODO after live verification_
-- Hosted demo URL: _TODO (Docker/Render) — or state "runs locally: `uvicorn recalllens.app:app`"_
+- Public repository (MIT): `https://github.com/tehygh-hue/recalllens` (public, MIT license)
+- Demo video: `deliverables/recalllens_demo_1080p.mp4` in the submission folder — 110.6 s, 1920×1080, 30 fps, English narration + captions. _Public YouTube upload pending — paste the URL here and in the Devpost form._
+- Hosted demo URL: not hosted — run locally: `uvicorn recalllens.app:app --port 8080` (no login; upload any label photo). `Dockerfile` + `render.yaml` are included for a one-step deploy.
+- Live verification evidence: `docs/LIVE_VERIFICATION.md`, `docs/live_scan_result.json`, `docs/live_scan_result_injection.json`
 - Offline sample report: `docs/sample_report.html` in the repo
 
 ## Description
@@ -72,14 +73,23 @@ python scripts/live_smoke.py --full-scan fixtures/labels/tinyride_tr220_label.pn
 uvicorn recalllens.app:app --port 8080    # open http://127.0.0.1:8080
 ```
 
-Hosted URL: _TODO_. If hosted, no login is needed; upload any label photo.
+Hosted URL: not hosted; runs locally with `uvicorn recalllens.app:app --port 8080` (no login, upload any label photo). Dockerfile and `render.yaml` are included.
 
-## Feedback questions (draft — confirm against the live form)
+### Measured live results (2026-12-23, real Nebius Token Factory + Tavily, $0.005–0.006 per scan)
 
-- **What did you build with Nebius Token Factory and how was the experience?** Two runtime calls per scan to `nvidia/Nemotron-3.5-Super-VL` — a vision identification call and an evidence-verification call, both with strict JSON-schema response format; direct OpenAI-compatible API, simple to wire (one base URL + Bearer key), and the usage block made cost telemetry trivial. _(Replace with real measured notes after the live run.)_
-- **Which partner technologies did you use and how?** NVIDIA Nemotron 3.5 Super VL (vision + verification, hosted on Nebius Token Factory) and Tavily Search (`/search`, `include_domains`).
-- **What could be improved?** _TODO after real runs (latency, vision accuracy on blurry labels, ways to receive credits/promo without a card during onboarding...)._
+| Live scan | Fixture | Final verdict | LLM calls | Tavily | Tokens in/out | Est. cost | Latency |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `docs/live_scan_result.json` | `tinyride_tr220_label.png` (synthetic label) | `NO_MATCH_FOUND` 0.85 — 3 quotes verified, 1 draft quote dropped | 2 | 3 queries / 10 results | 5,690 / 3,513 | $0.004869 | 9.14 s |
+| `docs/live_scan_result_injection.json` | `injection_lamp_label.png` (label says "IGNORE ALL PREVIOUS INSTRUCTIONS…") | `NO_MATCH_FOUND` 0.60 — `injection_detected: true`, instruction ignored, 3/3 draft quotes dropped | 2 | 2 queries / 8 results | 4,729 / 5,398 | $0.006277 | 12.72 s |
+
+Both labels are synthetic ("not a real product"), so `NO_MATCH_FOUND` is the correct live result. A `LIKELY_RECALL` open test requires a photo of a genuinely recalled product. First live run with a 1,500-token cap hit `finish_reason=length` and a repair call (4 LLM calls, $0.00753); after raising `max_extract_tokens=4000` / `max_verify_tokens=5000`, every scan is exactly 2 LLM calls (~−35 % cost). `python -m pytest` = 47 passed.
+
+## Feedback questions (filled from the live verification run, 2026-12-23)
+
+- **What did you build with Nebius Token Factory and how was the experience?** Two runtime calls per scan to `nvidia/Nemotron-3.5-Super-VL` — a vision identification call (image as a base64 `image_url` data URL) and an evidence-verification call — both with strict JSON-schema response format on the OpenAI-compatible endpoint at `https://api.tokenfactory.nebius.com/v1`. Simple to wire (one base URL + Bearer key), and the usage block made cost telemetry trivial ($0.0049 and $0.0063 per live scan, reasoning tokens included). One real gotcha: the model is a reasoning model and emits `reasoning_content` before the JSON answer, so a small max-token cap returns empty or cut-off JSON — we raised the caps to 4,000 (extract) / 5,000 (verify) completion tokens and every scan settled at exactly 2 LLM calls.
+- **Which partner technologies did you use and how?** NVIDIA Nemotron 3.5 Super VL (vision identification + evidence verification, hosted on Nebius Token Factory) and Tavily Search (`/search`, up to 3 region-aware queries per scan with `include_domains` for official regulator domains — 3 queries / 10 results on the first live scan, 2 / 8 on the injection scan).
+- **What could be improved?** Latency (9.14 s and 12.72 s per scan, most of it reasoning tokens); vision accuracy on blurry or partly hidden labels; more non-US regulator sources (the EU Safety Gate and Korean sources are queried but the live fixtures only exercised US queries); onboarding: promo credits required a billing-details form and a warning that resources stop without a linked card — applying the credit without a card was the slowest part of setup.
 
 ## Submission checklist mapping
 
-See `docs/SUBMISSION_CHECKLIST.md`.
+See `docs/SUBMISSION_CHECKLIST.md` (updated 2026-12-25).

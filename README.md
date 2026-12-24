@@ -123,7 +123,7 @@ fixtures/labels/    synthetic label photos (no real brands)
 docs/               ARCHITECTURE · DEVPOST_SUBMISSION · VIDEO_SCRIPT · PRIVACY · SUBMISSION_CHECKLIST · LIVE_VERIFICATION · samples
 ```
 
-## Verification status (2026-12-23)
+## Verification status (2026-12-25)
 
 | What | Status |
 | --- | --- |
@@ -133,6 +133,7 @@ docs/               ARCHITECTURE · DEVPOST_SUBMISSION · VIDEO_SCRIPT · PRIVAC
 | Tavily account + API key | Done — GitHub sign-in, free Researcher plan (1,000 credits/month, no card); key named `recalllens` |
 | Code, tests, offline demo, report renderer | Done — `python -m pytest` green (47 passed) |
 | **Live Token Factory + Tavily calls** | **Executed 2026-12-23** — `/v1/models` HTTP 200 (17 models, `nvidia/Nemotron-3.5-Super-VL` listed), live chat `pong`, live Tavily search, two full live scans (`docs/live_scan_result*.json`, ~$0.005–0.006 and ~9–13 s per scan). Details: `docs/LIVE_VERIFICATION.md` |
-| Demo video / hosted URL / Devpost submission | Pending (see `docs/SUBMISSION_CHECKLIST.md`) |
+| Demo video | **Recorded** — `deliverables/recalllens_demo_1080p.mp4` (110.6 s, 1920×1080, 30 fps, English narration + captions; built from the real live records, script in `docs/VIDEO_SCRIPT.md`; kept outside git). Public YouTube upload pending |
+| Hosted URL / Devpost submission | Not hosted — runs locally (`uvicorn recalllens.app:app --port 8080`); final submit click in the user's name pending (`docs/DEVPOST_SUBMISSION.md` fields are filled with the live numbers) |
 
 > RecallLens is an informational assistant, not a safety certification or legal advice. Always confirm details on the official recall notice. All brands, notices and URLs in the offline demo fixtures (`*.example.org`) are synthetic.

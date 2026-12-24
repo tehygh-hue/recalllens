@@ -6,3 +6,7 @@ __pycache__/
 data/
 *.sqlite3
 .ipynb_checkpoints/
+
+# local-only files (promo codes / rendered deliverables) — never commit
+APPROVAL_STATUS*.md
+deliverables/
